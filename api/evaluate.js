@@ -9,30 +9,27 @@ export default async function handler(req, res) {
     const sql = neon(process.env.DATABASE_URL);
     const {
       client_timestamp,
-      sikap_perbedaan,
-      kebiasaan_literasi,
-      respon_lingkungan,
-      catatan_refleksi
+      nama,
+      kelas,
+      cerita
     } = req.body || {};
 
     await sql`
-      INSERT INTO harmoni_reflections (
+      INSERT INTO harmoni_stories (
         client_timestamp,
-        sikap_perbedaan,
-        kebiasaan_literasi,
-        respon_lingkungan,
-        catatan_refleksi
+        nama,
+        kelas,
+        cerita
       ) VALUES (
         ${client_timestamp || new Date().toISOString()},
-        ${sikap_perbedaan || ''},
-        ${kebiasaan_literasi || ''},
-        ${respon_lingkungan || ''},
-        ${catatan_refleksi || ''}
+        ${nama || ''},
+        ${kelas || ''},
+        ${cerita || ''}
       )
     `;
 
-    return res.status(200).json({ ok: true, message: 'Refleksi tersimpan ke Neon DB' });
+    return res.status(200).json({ ok: true, message: 'Cerita tersimpan ke Neon DB' });
   } catch (err) {
-    return res.status(500).json({ error: err.message || 'Gagal menyimpan data' });
+    return res.status(500).json({ error: err.message || 'Gagal menyimpan cerita' });
   }
 }
