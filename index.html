@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HARMONI — Ruang Refleksi Sikap Inklusif</title>
+  <title>HARMONI — Ruang Cerita & Pencegahan Intoleransi</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -17,7 +17,7 @@
       --crimson: #be123c;
       --orange: #c2410c;
       --amber: #d97706;
-      --line: #e7e5e4;
+      --line: #fecdd3;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -38,15 +38,15 @@
       max-width: 580px;
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      gap: 16px;
     }
 
     .topbar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 10px 14px;
-      background: rgba(255, 255, 255, 0.78);
+      padding: 10px 16px;
+      background: rgba(255, 255, 255, 0.82);
       border: 1px solid #fed7aa;
       border-radius: 14px;
       font-size: 0.78rem;
@@ -62,11 +62,19 @@
 
     .card {
       background: var(--surface);
-      border: 1px solid #fecdd3;
+      border: 1px solid var(--line);
       border-radius: 24px;
       padding: 30px 26px;
       box-shadow: 0 14px 36px rgba(159, 18, 57, 0.08);
+    }
+
+    .panel {
+      display: none;
       animation: fadeUp 0.28s ease;
+    }
+
+    .panel.active {
+      display: block;
     }
 
     @keyframes fadeUp {
@@ -89,135 +97,141 @@
 
     .hero-title {
       font-family: 'Instrument Serif', serif;
-      font-size: clamp(3.1rem, 8.5vw, 4.4rem);
+      font-size: clamp(3.3rem, 9vw, 4.6rem);
       font-weight: 400;
-      line-height: 0.98;
+      line-height: 0.96;
       letter-spacing: -0.02em;
       background: linear-gradient(120deg, var(--crimson) 0%, var(--orange) 65%, var(--amber) 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
+    }
+
+    .prompt-question {
+      font-family: 'Instrument Serif', serif;
+      font-size: clamp(1.75rem, 4.5vw, 2.25rem);
+      font-weight: 400;
+      line-height: 1.15;
+      color: var(--ink);
+      margin-bottom: 10px;
     }
 
     h2 {
       font-family: 'Instrument Serif', serif;
       font-weight: 400;
-      font-size: 1.8rem;
+      font-size: 1.85rem;
       line-height: 1.18;
       color: var(--ink);
       margin-bottom: 8px;
     }
 
     .lead {
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       color: var(--muted);
-      margin-bottom: 24px;
+      margin-bottom: 22px;
     }
 
-    .progress-steps {
-      display: none;
-      gap: 6px;
-      margin-bottom: 24px;
+    .optional-note {
+      background: #fff7ed;
+      border: 1px dashed #fdba74;
+      color: var(--orange);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 18px;
     }
 
-    .step-bar {
-      flex: 1;
-      height: 5px;
-      border-radius: 999px;
-      background: #fee2e2;
-      transition: background 0.25s ease;
-    }
-
-    .step-bar.active {
-      background: linear-gradient(90deg, var(--crimson), var(--orange));
-    }
-
-    .panel { display: none; }
-    .panel.active { display: block; animation: fadeUp 0.25s ease; }
-
-    .options {
+    .field-group {
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      margin: 16px 0 22px;
+      gap: 14px;
+      margin-bottom: 22px;
     }
 
-    .opt-btn {
-      text-align: left;
-      background: #fffafa;
-      border: 1.5px solid #fecdd3;
-      border-radius: 15px;
-      padding: 14px 16px;
-      font-family: inherit;
-      font-size: 0.9rem;
-      color: var(--ink);
-      cursor: pointer;
-      transition: border-color 0.18s ease, background 0.18s ease, transform 0.15s ease;
-    }
-
-    .opt-btn:hover {
-      border-color: var(--orange);
-      background: var(--surface-soft);
-      transform: translateX(2px);
-    }
-
-    .opt-btn.selected {
-      border-color: var(--crimson);
-      background: linear-gradient(135deg, #ffe4e6 0%, #ffedd5 100%);
-      color: #4c0519;
+    .field label {
+      display: block;
+      font-size: 0.82rem;
       font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 6px;
     }
 
-    .story-box {
-      background: linear-gradient(145deg, #fff7ed 0%, #fff1f2 100%);
+    input[type="text"], textarea {
+      width: 100%;
+      padding: 13px 15px;
+      border-radius: 14px;
+      border: 1.5px solid #fecdd3;
+      background: #fffafa;
+      font-family: inherit;
+      font-size: 0.92rem;
+      color: var(--ink);
+      outline: none;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+    }
+
+    input[type="text"]:focus, textarea:focus {
+      border-color: var(--crimson);
+      background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(190, 18, 60, 0.1);
+    }
+
+    .story-canvas {
+      background: linear-gradient(155deg, #fff7ed 0%, #fff1f2 100%);
       border: 1.5px solid #fed7aa;
-      border-radius: 18px;
-      padding: 18px;
-      margin: 16px 0 22px;
+      border-radius: 20px;
+      padding: 16px;
+      margin-bottom: 18px;
     }
 
-    .story-prompts {
+    .starter-label {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--crimson);
+      margin-bottom: 8px;
+    }
+
+    .starter-chips {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
       margin-bottom: 12px;
     }
 
-    .prompt-chip {
+    .chip {
       background: #ffffff;
       border: 1px solid #fdba74;
       color: var(--orange);
       font-family: inherit;
-      font-size: 0.76rem;
+      font-size: 0.78rem;
       font-weight: 600;
-      padding: 6px 11px;
+      padding: 6px 12px;
       border-radius: 999px;
       cursor: pointer;
       transition: background 0.15s ease, color 0.15s ease;
     }
 
-    .prompt-chip:hover {
+    .chip:hover {
       background: var(--orange);
       color: #ffffff;
     }
 
     textarea {
-      width: 100%;
-      min-height: 130px;
-      padding: 14px 16px;
-      border-radius: 14px;
-      border: 1.5px solid #fecdd3;
+      min-height: 165px;
       background: #ffffff;
-      font-family: inherit;
-      font-size: 0.92rem;
-      color: var(--ink);
       resize: vertical;
-      outline: none;
+      line-height: 1.65;
     }
 
-    textarea:focus {
-      border-color: var(--crimson);
-      box-shadow: 0 0 0 3px rgba(190, 18, 60, 0.1);
+    .story-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 8px;
+      font-size: 0.76rem;
+      color: var(--muted);
     }
 
     .actions {
@@ -249,50 +263,60 @@
     .btn-ghost {
       background: #ffffff;
       color: var(--muted);
-      border-color: var(--line);
+      border-color: #e7e5e4;
     }
 
-    .note-box {
-      background: linear-gradient(145deg, #fff1f2 0%, #ffedd5 100%);
-      border: 1px solid #fecdd3;
-      border-radius: 16px;
-      padding: 18px;
-      margin: 16px 0 20px;
-      font-size: 0.92rem;
-      color: var(--ink);
-    }
-
-    .note-label {
-      font-size: 0.72rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
+    .db-status {
+      font-size: 0.82rem;
+      font-weight: 700;
       color: var(--crimson);
-      margin-bottom: 6px;
+      margin-bottom: 16px;
     }
 
-    .sub-row {
+    .plus-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .plus-box {
+      background: var(--surface-soft);
+      border: 1px solid #fed7aa;
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    .plus-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-top: 12px;
+      margin-bottom: 6px;
     }
 
-    .link-btn {
-      background: none;
-      border: none;
-      font-family: inherit;
-      font-size: 0.82rem;
-      font-weight: 700;
+    .plus-title {
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--crimson);
+    }
+
+    .mini-btn {
+      background: #ffffff;
+      border: 1px solid #fdba74;
       color: var(--orange);
+      font-family: inherit;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
       cursor: pointer;
     }
 
-    .db-note {
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: var(--crimson);
-      margin-bottom: 14px;
+    .plus-text {
+      font-size: 0.9rem;
+      color: var(--ink);
     }
 
     .support-link {
@@ -317,215 +341,180 @@
   <main class="wrap">
     <header class="topbar">
       <span class="brand-tag">Harmoni</span>
-      <span>Ruang Refleksi Keberagaman</span>
+      <span>Ruang Cerita Sekolah</span>
     </header>
 
     <section class="card">
-      <div class="progress-steps" id="progressSteps">
-        <div class="step-bar active" id="bar-1"></div>
-        <div class="step-bar" id="bar-2"></div>
-        <div class="step-bar" id="bar-3"></div>
-        <div class="step-bar" id="bar-4"></div>
-      </div>
-
-      <!-- Intro -->
+      <!-- 1. Pembuka -->
       <div class="panel active" id="panel-intro">
-        <div class="eyebrow">Ruang Refleksi Terbuka</div>
+        <div class="eyebrow">Ruang Terbuka</div>
         <div class="hero-title">HARMONI</div>
+        <div class="prompt-question">Apa yang membawamu kesini?</div>
         <p class="lead">
-          Saling memahami tanpa harus selalu sama. Ruang refleksi sederhana untuk menengok kebiasaan menyikapi perbedaan, menyaring informasi, dan bercerita tentang lingkungan sekitar.
+          Entah sekadar mampir, ingin menuangkan unek-unek tentang suasana kelas, atau bercerita soal pertemanan dan perbedaan di sekitar—ruang ini dibuat untuk didengarkan.
         </p>
         <div class="actions">
-          <button type="button" class="btn btn-primary" onclick="startFlow()">Mulai Refleksi</button>
+          <button type="button" class="btn btn-primary" onclick="goPanel('identity')">Selanjutnya →</button>
         </div>
       </div>
 
-      <!-- Langkah 1 -->
-      <div class="panel" id="panel-1">
-        <div class="eyebrow">Langkah 1 dari 4 • Sikap & Perbedaan</div>
-        <h2>Saat berinteraksi dengan orang yang berbeda latar belakang, apa yang paling sering terjadi?</h2>
-        <div class="options">
-          <button type="button" class="opt-btn selected" onclick="pickOption(this, 'sikap_perbedaan', 'Terbuka mendengarkan dan belajar sudut pandang baru')">Terbuka mendengarkan dan belajar sudut pandang baru</button>
-          <button type="button" class="opt-btn" onclick="pickOption(this, 'sikap_perbedaan', 'Berusaha sopan meski kadang masih merasa canggung')">Berusaha sopan meski kadang masih merasa canggung</button>
-          <button type="button" class="opt-btn" onclick="pickOption(this, 'sikap_perbedaan', 'Cenderung bertahan di lingkaran yang sudah familiar')">Cenderung bertahan di lingkaran yang sudah familiar</button>
+      <!-- 2. Identitas Opsional -->
+      <div class="panel" id="panel-identity">
+        <div class="eyebrow">Identitas Opsional</div>
+        <h2>Boleh kenalan dulu, boleh juga langsung dilewat.</h2>
+        <div class="optional-note">
+          Kolom nama dan kelas <strong>tidak wajib diisi</strong>. Kalau ingin tetap anonim atau buru-buru bercerita, langsung klik <strong>Selanjutnya →</strong> saja tidak apa-apa.
         </div>
+
+        <div class="field-group">
+          <div class="field">
+            <label for="nama">Nama (opsional)</label>
+            <input type="text" id="nama" placeholder="Contoh: Raka / boleh dikosongkan" />
+          </div>
+          <div class="field">
+            <label for="kelas">Kelas (opsional)</label>
+            <input type="text" id="kelas" placeholder="Contoh: XI-4 / boleh dikosongkan" />
+          </div>
+        </div>
+
         <div class="actions">
-          <button type="button" class="btn btn-ghost" onclick="goPanel('intro')">Kembali</button>
-          <button type="button" class="btn btn-primary" onclick="goPanel('2')">Lanjut</button>
+          <button type="button" class="btn btn-ghost" onclick="goPanel('intro')">← Kembali</button>
+          <button type="button" class="btn btn-primary" onclick="goPanel('story')">Selanjutnya →</button>
         </div>
       </div>
 
-      <!-- Langkah 2 -->
-      <div class="panel" id="panel-2">
-        <div class="eyebrow">Langkah 2 dari 4 • Literasi Digital</div>
-        <h2>Ketika melihat isu sensitif atau potongan berita di media sosial, langkah pertamamu biasanya?</h2>
-        <div class="options">
-          <button type="button" class="opt-btn selected" onclick="pickOption(this, 'kebiasaan_literasi', 'Mengecek konteks dan sumber sebelum ikut merespons atau membagikan')">Mengecek konteks dan sumber sebelum ikut merespons atau membagikan</button>
-          <button type="button" class="opt-btn" onclick="pickOption(this, 'kebiasaan_literasi', 'Membaca komentar dulu lalu menahan diri agar tidak memicu konflik')">Membaca komentar dulu lalu menahan diri agar tidak memicu konflik</button>
-          <button type="button" class="opt-btn" onclick="pickOption(this, 'kebiasaan_literasi', 'Mudah terpancing emosi saat topik terasa menyinggung')">Mudah terpancing emosi saat topik terasa menyinggung</button>
-        </div>
-        <div class="actions">
-          <button type="button" class="btn btn-ghost" onclick="goPanel('1')">Kembali</button>
-          <button type="button" class="btn btn-primary" onclick="goPanel('3')">Lanjut</button>
-        </div>
-      </div>
-
-      <!-- Langkah 3 -->
-      <div class="panel" id="panel-3">
-        <div class="eyebrow">Langkah 3 dari 4 • Respons Lingkungan</div>
-        <h2>Jika ada candaan atau ucapan di sekitar yang merendahkan kelompok tertentu, sikapmu?</h2>
-        <div class="options">
-          <button type="button" class="opt-btn selected" onclick="pickOption(this, 'respon_lingkungan', 'Mengingatkan dengan tenang bahwa ucapan tersebut kurang tepat')">Mengingatkan dengan tenang bahwa ucapan tersebut kurang tepat</button>
-          <button type="button" class="opt-btn" onclick="pickOption(this, 'respon_lingkungan', 'Tidak ikut menertawakan dan mengalihkan topik')">Tidak ikut menertawakan dan mengalihkan topik</button>
-          <button type="button" class="opt-btn" onclick="pickOption(this, 'respon_lingkungan', 'Diam karena tidak ingin suasana jadi canggung')">Diam karena tidak ingin suasana jadi canggung</button>
-        </div>
-        <div class="actions">
-          <button type="button" class="btn btn-ghost" onclick="goPanel('2')">Kembali</button>
-          <button type="button" class="btn btn-primary" onclick="goPanel('4')">Lanjut ke Ruang Cerita</button>
-        </div>
-      </div>
-
-      <!-- Langkah 4: Slide Khusus Ruang Bercerita -->
-      <div class="panel" id="panel-4">
-        <div class="eyebrow">Langkah 4 dari 4 • Ruang Bercerita</div>
-        <h2>Ada cerita, pengalaman, atau hal yang ingin kamu sampaikan?</h2>
+      <!-- 3. Ruang Bercerita -->
+      <div class="panel" id="panel-story">
+        <div class="eyebrow">Ruang Bercerita</div>
+        <h2>Ceritakan hal yang sedang ada di pikiranmu.</h2>
         <p class="lead" style="margin-bottom:12px;">
-          Bagian ini opsional. Kamu bisa menulis pengalaman pertemanan lintas perbedaan, obrolan grup yang bikin tidak nyaman, atau harapanmu untuk lingkungan sekitar.
+          Bisa tentang candaan yang kelewatan, rasa sungkan lintas kelompok, hal baik yang kamu lihat di sekolah, atau apa pun yang ingin kamu keluarkan.
         </p>
 
-        <div class="story-box">
-          <div class="note-label">Pemicu ide cerita (klik untuk menyisipkan)</div>
-          <div class="story-prompts">
-            <button type="button" class="prompt-chip" onclick="insertPrompt('Di sekolah/lingkungan sekitar, aku pernah melihat...')">Pengalaman di sekitar</button>
-            <button type="button" class="prompt-chip" onclick="insertPrompt('Di media sosial atau grup chat, hal yang sering bikin panas biasanya...')">Isu di medsos / grup</button>
-            <button type="button" class="prompt-chip" onclick="insertPrompt('Harapanku supaya teman-teman bisa lebih saling memahami adalah...')">Harapan bersama</button>
+        <div class="story-canvas">
+          <div class="starter-label">Pemantik cerita (opsional, klik untuk memakai)</div>
+          <div class="starter-chips">
+            <button type="button" class="chip" onclick="useStarter('Di kelas atau lingkungan sekolah, akhir-akhir ini aku ngerasa...')">Suasana kelas / sekolah</button>
+            <button type="button" class="chip" onclick="useStarter('Ada candaan atau obrolan yang menurutku mulai menyinggung yaitu...')">Candaan yang menyinggung</button>
+            <button type="button" class="chip" onclick="useStarter('Pengalaman seru saat saling memahami perbedaan di sekitar aku...')">Pengalaman saling merangkul</button>
           </div>
-          <textarea id="catatan_refleksi" placeholder="Tulis ceritamu di sini dengan bebas dan jujur..."></textarea>
+          <textarea id="cerita" placeholder="Tulis ceritamu di sini..." oninput="updateCount()"></textarea>
+          <div class="story-meta">
+            <span>Tulis sebebas dan senyaman mungkin.</span>
+            <span id="charCount">0 karakter</span>
+          </div>
         </div>
 
         <div class="actions">
-          <button type="button" class="btn btn-ghost" onclick="goPanel('3')">Kembali</button>
-          <button type="button" class="btn btn-primary" onclick="submitReflection()">Simpan Refleksi</button>
+          <button type="button" class="btn btn-ghost" onclick="goPanel('identity')">← Kembali</button>
+          <button type="button" class="btn btn-primary" onclick="finishStory()">Selesai ✓</button>
         </div>
       </div>
 
-      <!-- Penutup -->
-      <div class="panel" id="panel-done">
-        <div class="eyebrow">Refleksi Selesai</div>
-        <h2>Terima kasih sudah meluangkan waktu untuk bercerita dan berefleksi.</h2>
+      <!-- 4. Fitur Plus Setelah Klik Selesai -->
+      <div class="panel" id="panel-after">
+        <div class="eyebrow">Terima Kasih Sudah Bercerita</div>
+        <h2>Ceritamu sudah diterima.</h2>
+        <p class="db-status" id="dbStatus">Menyimpan cerita ke Neon DB...</p>
 
-        <div class="note-box">
-          <div class="note-label" id="reflectionCategory">Sudut Pandang</div>
-          <p id="reflectionText"></p>
-          <div class="sub-row">
-            <span style="font-size:0.76rem;color:var(--muted);" id="reflectionCounter">1 / 4</span>
-            <button type="button" class="link-btn" onclick="nextReflection()">Ganti catatan ↻</button>
+        <div class="plus-grid">
+          <div class="plus-box">
+            <div class="plus-head">
+              <span class="plus-title">Catatan Refleksi</span>
+              <button type="button" class="mini-btn" onclick="cycleCard('reflection')">Ganti ↻</button>
+            </div>
+            <p class="plus-text" id="reflectionCard"></p>
+          </div>
+
+          <div class="plus-box">
+            <div class="plus-head">
+              <span class="plus-title">Langkah Kecil di Sekolah</span>
+              <button type="button" class="mini-btn" onclick="cycleCard('action')">Ganti ↻</button>
+            </div>
+            <p class="plus-text" id="actionCard"></p>
+          </div>
+
+          <div class="plus-box">
+            <div class="plus-head">
+              <span class="plus-title">Layanan Diskusi & Pendampingan</span>
+            </div>
+            <p class="plus-text" style="margin-bottom:6px;">
+              Kalau ceritamu butuh obrolan lanjutan atau pendampingan di sekolah, hubungi layanan diskusi di <strong>+62-838-4176-8099</strong>:
+            </p>
+            <a class="support-link" href="https://wa.me/6283841768099?text=Halo%20layanan%20diskusi%20HARMONI,%20saya%20ingin%20berdiskusi%20terkait%20cerita%20di%20ruang%20cerita%20sekolah." target="_blank" rel="noopener">
+              Chat layanan diskusi (+62-838-4176-8099) →
+            </a>
           </div>
         </div>
 
-        <p class="db-note" id="dbStatus">Menyimpan catatan ke basis data...</p>
-
-        <p class="lead" style="margin-bottom:8px;font-size:0.86rem;">
-          Jika kamu atau temanmu membutuhkan ruang diskusi atau pendampingan lebih lanjut:
-        </p>
-        <a class="support-link" href="https://wa.me/6282132178271?text=Halo%20tim%20HARMONI,%20saya%20ingin%20berdiskusi%20terkait%20isu%20toleransi%20dan%20ruang%20aman." target="_blank" rel="noopener">
-          Hubungi layanan diskusi via WhatsApp →
-        </a>
-
-        <div class="actions" style="margin-top:22px;">
-          <button type="button" class="btn btn-ghost" onclick="resetFlow()">Isi Ulang</button>
+        <div class="actions">
+          <button type="button" class="btn btn-ghost" onclick="resetAll()">Tulis Cerita Baru</button>
         </div>
       </div>
     </section>
 
-    <footer>Harmoni • Ruang Refleksi Sikap Inklusif</footer>
+    <footer>Harmoni • Ruang Cerita & Pencegahan Intoleransi</footer>
   </main>
 
   <script>
-    const state = {
-      sikap_perbedaan: 'Terbuka mendengarkan dan belajar sudut pandang baru',
-      kebiasaan_literasi: 'Mengecek konteks dan sumber sebelum ikut merespons atau membagikan',
-      respon_lingkungan: 'Mengingatkan dengan tenang bahwa ucapan tersebut kurang tepat'
-    };
-
-    const notes = [
-      {
-        label: 'Sudut Pandang',
-        text: 'Menghargai perbedaan tidak berarti harus sepakat pada segalanya; cukup memberi ruang agar setiap orang bisa tumbuh dan didengar dengan wajar.'
-      },
-      {
-        label: 'Ruang Digital',
-        text: 'Satu jeda lima detik sebelum menekan tombol bagikan sering kali cukup untuk mencegah kesalahpahaman yang melebar.'
-      },
-      {
-        label: 'Lingkungan Sekitar',
-        text: 'Suasana yang aman jarang lahir dari satu perubahan besar—lebih sering dimulai dari sikap kecil yang konsisten di ruang kelas atau tongkrongan.'
-      },
-      {
-        label: 'Empati',
-        text: 'Mengakui bahwa kita masih belajar dan kadang ragu adalah langkah awal yang jujur untuk menjadi lebih peka.'
-      }
+    const reflections = [
+      'Menjadi pendengar yang adil sering kali membuka pintu obrolan yang sebelumnya tertutup oleh asumsi.',
+      'Batas candaan yang sehat terlihat saat semua orang di lingkaran itu tetap merasa dihargai, bukan ditertawakan.',
+      'Perbedaan latar belakang di sekolah bukan penghalang untuk kompak—justru memperkaya cara pandang bersama.'
     ];
 
-    let noteIdx = 0;
+    const actions = [
+      'Ajak teman yang jarang ngobrol satu kelompok atau satu kegiatan kecil minggu ini.',
+      'Kalau ada obrolan yang mulai menyudutkan pihak tertentu, cukup beri jeda atau alihkan ke arah yang lebih sehat.',
+      'Pastikan informasi sensitif di grup kelas tidak ikut disebar sebelum jelas konteksnya.'
+    ];
 
-    function renderNote() {
-      document.getElementById('reflectionCategory').textContent = notes[noteIdx].label;
-      document.getElementById('reflectionText').textContent = notes[noteIdx].text;
-      document.getElementById('reflectionCounter').textContent = `${noteIdx + 1} / ${notes.length}`;
+    let refIdx = 0;
+    let actIdx = 0;
+
+    function renderPlusCards() {
+      document.getElementById('reflectionCard').textContent = reflections[refIdx];
+      document.getElementById('actionCard').textContent = actions[actIdx];
     }
 
-    function nextReflection() {
-      noteIdx = (noteIdx + 1) % notes.length;
-      renderNote();
-    }
-
-    function pickOption(btn, field, value) {
-      state[field] = value;
-      btn.parentElement.querySelectorAll('.opt-btn').forEach(el => el.classList.remove('selected'));
-      btn.classList.add('selected');
-    }
-
-    function insertPrompt(prefix) {
-      const ta = document.getElementById('catatan_refleksi');
-      if (!ta.value.trim()) {
-        ta.value = prefix + ' ';
-      } else if (!ta.value.endsWith(' ')) {
-        ta.value += '\n' + prefix + ' ';
+    function cycleCard(type) {
+      if (type === 'reflection') {
+        refIdx = (refIdx + 1) % reflections.length;
       } else {
-        ta.value += prefix + ' ';
+        actIdx = (actIdx + 1) % actions.length;
       }
-      ta.focus();
+      renderPlusCards();
     }
 
-    function startFlow() {
-      document.getElementById('progressSteps').style.display = 'flex';
-      goPanel('1');
-    }
-
-    function goPanel(target) {
+    function goPanel(id) {
       document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
-      document.getElementById(`panel-${target}`).classList.add('active');
-
-      const showBars = ['1', '2', '3', '4'].includes(target);
-      document.getElementById('progressSteps').style.display = showBars ? 'flex' : 'none';
-
-      if (showBars) {
-        const current = Number(target);
-        [1, 2, 3, 4].forEach(n => {
-          document.getElementById(`bar-${n}`).classList.toggle('active', n <= current);
-        });
-      }
+      document.getElementById(`panel-${id}`).classList.add('active');
     }
 
-    async function submitReflection() {
-      const catatan_refleksi = document.getElementById('catatan_refleksi').value.trim();
-      noteIdx = 0;
-      renderNote();
-      goPanel('done');
+    function useStarter(text) {
+      const el = document.getElementById('cerita');
+      el.value = el.value.trim() ? `${el.value.trim()}\n${text} ` : `${text} `;
+      el.focus();
+      updateCount();
+    }
 
-      const dbEl = document.getElementById('dbStatus');
-      dbEl.textContent = 'Menyimpan catatan ke basis data...';
+    function updateCount() {
+      const len = document.getElementById('cerita').value.length;
+      document.getElementById('charCount').textContent = `${len} karakter`;
+    }
+
+    async function finishStory() {
+      const nama = document.getElementById('nama').value.trim();
+      const kelas = document.getElementById('kelas').value.trim();
+      const cerita = document.getElementById('cerita').value.trim() || '(Pengguna klik selesai tanpa mengetik cerita)';
+
+      refIdx = 0;
+      actIdx = 0;
+      renderPlusCards();
+      goPanel('after');
+
+      const statusEl = document.getElementById('dbStatus');
+      statusEl.textContent = 'Menyimpan cerita ke Neon DB...';
 
       try {
         const res = await fetch('/api/evaluate', {
@@ -533,22 +522,28 @@
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             client_timestamp: new Date().toISOString(),
-            ...state,
-            catatan_refleksi
+            nama,
+            kelas,
+            cerita
           })
         });
         const data = await res.json();
         if (!res.ok) throw new Error(data.error || 'Gagal menyimpan');
-        dbEl.textContent = 'Catatan refleksi tersimpan ke Neon DB.';
+        statusEl.textContent = 'Cerita tersimpan ke Neon DB.';
       } catch (err) {
-        dbEl.textContent = `Belum tersimpan ke database (${err.message}).`;
+        statusEl.textContent = `Belum tersimpan ke Neon DB (${err.message}).`;
       }
     }
 
-    function resetFlow() {
-      document.getElementById('catatan_refleksi').value = '';
+    function resetAll() {
+      document.getElementById('nama').value = '';
+      document.getElementById('kelas').value = '';
+      document.getElementById('cerita').value = '';
+      updateCount();
       goPanel('intro');
     }
+
+    renderPlusCards();
   </script>
 </body>
 </html>
