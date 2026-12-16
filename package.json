@@ -1,7 +1,6 @@
 {
-  "name": "ruang-harmoni-smaneka-vercel",
+  "name": "harmoni-ruang-aman",
   "version": "1.0.0",
-  "private": true,
   "dependencies": {
     "@neondatabase/serverless": "^0.10.4"
   }
