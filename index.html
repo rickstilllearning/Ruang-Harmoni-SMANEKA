@@ -3,20 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HARMONI — Ruang Cerita & Pencegahan Intoleransi</title>
+  <title>HARMONI — Ruang Cerita Ramah & Inklusif</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: linear-gradient(155deg, #fff1f2 0%, #f8f3ec 48%, #ffedd5 100%);
+      --bg: linear-gradient(155deg, #fff1f2 0%, #fffbeb 52%, #ffedd5 100%);
       --surface: #ffffff;
       --surface-soft: #fff7ed;
-      --ink: #1c1917;
-      --muted: #57534e;
-      --crimson: #be123c;
-      --orange: #c2410c;
-      --amber: #d97706;
+      --ink: #291518;
+      --muted: #6b4c52;
+      --crimson: #e11d48;
+      --orange: #ea580c;
+      --amber: #f59e0b;
       --line: #fecdd3;
     }
 
@@ -27,10 +27,10 @@
       background: var(--bg);
       color: var(--ink);
       font-family: 'Plus Jakarta Sans', sans-serif;
-      padding: 28px 16px 56px;
+      padding: 26px 16px 52px;
       display: flex;
       justify-content: center;
-      line-height: 1.6;
+      line-height: 1.65;
     }
 
     .wrap {
@@ -45,82 +45,90 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 10px 16px;
-      background: rgba(255, 255, 255, 0.82);
-      border: 1px solid #fed7aa;
-      border-radius: 14px;
-      font-size: 0.78rem;
+      padding: 11px 16px;
+      background: rgba(255, 255, 255, 0.9);
+      border: 2px solid #fed7aa;
+      border-radius: 18px;
+      font-size: 0.8rem;
       color: var(--muted);
     }
 
     .brand-tag {
-      font-weight: 800;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
       color: var(--crimson);
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-size: 0.92rem;
+    }
+
+    .friendly-pill {
+      background: #ffe4e6;
+      color: #9f1239;
+      font-weight: 700;
+      font-size: 0.74rem;
+      padding: 4px 10px;
+      border-radius: 999px;
     }
 
     .card {
       background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 24px;
-      padding: 30px 26px;
-      box-shadow: 0 14px 36px rgba(159, 18, 57, 0.08);
+      border: 2px solid var(--line);
+      border-radius: 28px;
+      padding: 28px 24px;
+      box-shadow: 0 14px 34px rgba(225, 29, 72, 0.09);
     }
 
     .panel {
       display: none;
-      animation: fadeUp 0.28s ease;
+      animation: popIn 0.28s ease;
     }
 
     .panel.active {
       display: block;
     }
 
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.99); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
     .eyebrow {
       display: inline-block;
-      font-size: 0.72rem;
+      font-size: 0.74rem;
       font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.09em;
       color: var(--orange);
       background: #ffedd5;
-      padding: 5px 11px;
+      border: 1px solid #fed7aa;
+      padding: 5px 12px;
       border-radius: 999px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .hero-title {
-      font-family: 'Instrument Serif', serif;
-      font-size: clamp(3.3rem, 9vw, 4.6rem);
-      font-weight: 400;
-      line-height: 0.96;
-      letter-spacing: -0.02em;
+      font-family: 'Fredoka', sans-serif;
+      font-size: clamp(3rem, 8.5vw, 4.3rem);
+      font-weight: 700;
+      line-height: 1.02;
       background: linear-gradient(120deg, var(--crimson) 0%, var(--orange) 65%, var(--amber) 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      margin-bottom: 14px;
+      margin-bottom: 10px;
     }
 
     .prompt-question {
-      font-family: 'Instrument Serif', serif;
-      font-size: clamp(1.75rem, 4.5vw, 2.25rem);
-      font-weight: 400;
-      line-height: 1.15;
+      font-family: 'Fredoka', sans-serif;
+      font-size: clamp(1.45rem, 4vw, 1.9rem);
+      font-weight: 600;
+      line-height: 1.22;
       color: var(--ink);
       margin-bottom: 10px;
     }
 
     h2 {
-      font-family: 'Instrument Serif', serif;
-      font-weight: 400;
-      font-size: 1.85rem;
-      line-height: 1.18;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 600;
+      font-size: 1.55rem;
+      line-height: 1.22;
       color: var(--ink);
       margin-bottom: 8px;
     }
@@ -128,16 +136,26 @@
     .lead {
       font-size: 0.94rem;
       color: var(--muted);
-      margin-bottom: 22px;
+      margin-bottom: 20px;
+    }
+
+    .welcome-banner {
+      background: linear-gradient(135deg, #fff1f2 0%, #fffbeb 100%);
+      border: 1.5px solid #fecdd3;
+      border-radius: 18px;
+      padding: 14px 16px;
+      font-size: 0.88rem;
+      color: var(--ink);
+      margin-bottom: 20px;
     }
 
     .optional-note {
-      background: #fff7ed;
-      border: 1px dashed #fdba74;
-      color: var(--orange);
-      border-radius: 14px;
+      background: #fffbeb;
+      border: 1.5px dashed #fcd34d;
+      color: #92400e;
+      border-radius: 16px;
       padding: 12px 14px;
-      font-size: 0.84rem;
+      font-size: 0.85rem;
       font-weight: 600;
       margin-bottom: 18px;
     }
@@ -151,7 +169,7 @@
 
     .field label {
       display: block;
-      font-size: 0.82rem;
+      font-size: 0.84rem;
       font-weight: 700;
       color: var(--ink);
       margin-bottom: 6px;
@@ -159,9 +177,9 @@
 
     input[type="text"], textarea {
       width: 100%;
-      padding: 13px 15px;
-      border-radius: 14px;
-      border: 1.5px solid #fecdd3;
+      padding: 13px 16px;
+      border-radius: 16px;
+      border: 2px solid #fecdd3;
       background: #fffafa;
       font-family: inherit;
       font-size: 0.92rem;
@@ -173,22 +191,20 @@
     input[type="text"]:focus, textarea:focus {
       border-color: var(--crimson);
       background: #ffffff;
-      box-shadow: 0 0 0 3px rgba(190, 18, 60, 0.1);
+      box-shadow: 0 0 0 4px rgba(225, 29, 72, 0.12);
     }
 
     .story-canvas {
       background: linear-gradient(155deg, #fff7ed 0%, #fff1f2 100%);
-      border: 1.5px solid #fed7aa;
-      border-radius: 20px;
+      border: 2px solid #fed7aa;
+      border-radius: 22px;
       padding: 16px;
       margin-bottom: 18px;
     }
 
     .starter-label {
-      font-size: 0.72rem;
+      font-size: 0.74rem;
       font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.07em;
       color: var(--crimson);
       margin-bottom: 8px;
     }
@@ -202,24 +218,25 @@
 
     .chip {
       background: #ffffff;
-      border: 1px solid #fdba74;
+      border: 1.5px solid #fdba74;
       color: var(--orange);
       font-family: inherit;
       font-size: 0.78rem;
-      font-weight: 600;
+      font-weight: 700;
       padding: 6px 12px;
       border-radius: 999px;
       cursor: pointer;
-      transition: background 0.15s ease, color 0.15s ease;
+      transition: all 0.15s ease;
     }
 
     .chip:hover {
       background: var(--orange);
       color: #ffffff;
+      transform: translateY(-1px);
     }
 
     textarea {
-      min-height: 165px;
+      min-height: 155px;
       background: #ffffff;
       resize: vertical;
       line-height: 1.65;
@@ -242,12 +259,12 @@
 
     .btn {
       padding: 13px 20px;
-      border-radius: 14px;
+      border-radius: 16px;
       font-family: inherit;
       font-size: 0.9rem;
-      font-weight: 700;
+      font-weight: 800;
       cursor: pointer;
-      border: 1px solid transparent;
+      border: 1.5px solid transparent;
       transition: transform 0.15s ease, opacity 0.18s ease;
     }
 
@@ -257,13 +274,13 @@
       background: linear-gradient(135deg, var(--crimson) 0%, var(--orange) 100%);
       color: #ffffff;
       flex: 1;
-      box-shadow: 0 8px 20px rgba(190, 18, 60, 0.22);
+      box-shadow: 0 8px 20px rgba(225, 29, 72, 0.24);
     }
 
     .btn-ghost {
       background: #ffffff;
       color: var(--muted);
-      border-color: #e7e5e4;
+      border-color: #fecdd3;
     }
 
     .db-status {
@@ -282,8 +299,8 @@
 
     .plus-box {
       background: var(--surface-soft);
-      border: 1px solid #fed7aa;
-      border-radius: 16px;
+      border: 1.5px solid #fed7aa;
+      border-radius: 18px;
       padding: 16px;
     }
 
@@ -295,21 +312,19 @@
     }
 
     .plus-title {
-      font-size: 0.76rem;
+      font-size: 0.78rem;
       font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.07em;
       color: var(--crimson);
     }
 
     .mini-btn {
       background: #ffffff;
-      border: 1px solid #fdba74;
+      border: 1.5px solid #fdba74;
       color: var(--orange);
       font-family: inherit;
       font-size: 0.75rem;
       font-weight: 700;
-      padding: 4px 10px;
+      padding: 4px 11px;
       border-radius: 999px;
       cursor: pointer;
     }
@@ -319,9 +334,17 @@
       color: var(--ink);
     }
 
+    .contact-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
     .support-link {
-      display: inline-block;
-      margin-top: 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       font-size: 0.86rem;
       font-weight: 700;
       color: var(--orange);
@@ -332,26 +355,31 @@
 
     footer {
       text-align: center;
-      font-size: 0.78rem;
+      font-size: 0.82rem;
+      font-weight: 700;
       color: var(--muted);
+      padding-top: 2px;
     }
   </style>
 </head>
 <body>
   <main class="wrap">
     <header class="topbar">
-      <span class="brand-tag">Harmoni</span>
-      <span>Ruang Cerita Sekolah</span>
+      <span class="brand-tag">HARMONI</span>
+      <span class="friendly-pill">Ramah & Nyaman</span>
     </header>
 
     <section class="card">
       <!-- 1. Pembuka -->
       <div class="panel active" id="panel-intro">
-        <div class="eyebrow">Ruang Terbuka</div>
+        <div class="eyebrow">Halo, Selamat Datang!</div>
         <div class="hero-title">HARMONI</div>
         <div class="prompt-question">Apa yang membawamu kesini?</div>
+        <div class="welcome-banner">
+          Di sini semuanya santai dan saling menghargai. Mau cerita seru bareng teman beda latar belakang, unek-unek di kelas, atau sekadar mampir—semuanya diterima dengan hangat.
+        </div>
         <p class="lead">
-          Entah sekadar mampir, ingin menuangkan unek-unek tentang suasana kelas, atau bercerita soal pertemanan dan perbedaan di sekitar—ruang ini dibuat untuk didengarkan.
+          Yuk mulai ngobrol lewat tulisan singkatmu. Tidak ada penilaian sama sekali.
         </p>
         <div class="actions">
           <button type="button" class="btn btn-primary" onclick="goPanel('identity')">Selanjutnya →</button>
@@ -360,20 +388,20 @@
 
       <!-- 2. Identitas Opsional -->
       <div class="panel" id="panel-identity">
-        <div class="eyebrow">Identitas Opsional</div>
-        <h2>Boleh kenalan dulu, boleh juga langsung dilewat.</h2>
+        <div class="eyebrow">Kenalan Dulu (Boleh Dilewat!)</div>
+        <h2>Mau tulis nama & kelas, atau langsung lanjut?</h2>
         <div class="optional-note">
-          Kolom nama dan kelas <strong>tidak wajib diisi</strong>. Kalau ingin tetap anonim atau buru-buru bercerita, langsung klik <strong>Selanjutnya →</strong> saja tidak apa-apa.
+          Kolom nama dan kelas <strong>tidak wajib diisi</strong>. Kalau mau tetap anonim atau langsung bercerita, klik <strong>Selanjutnya →</strong> saja tetap aman dan tidak apa-apa.
         </div>
 
         <div class="field-group">
           <div class="field">
             <label for="nama">Nama (opsional)</label>
-            <input type="text" id="nama" placeholder="Contoh: Raka / boleh dikosongkan" />
+            <input type="text" id="nama" placeholder="Boleh dikosongkan / nama panggilan" />
           </div>
           <div class="field">
             <label for="kelas">Kelas (opsional)</label>
-            <input type="text" id="kelas" placeholder="Contoh: XI-4 / boleh dikosongkan" />
+            <input type="text" id="kelas" placeholder="Boleh dikosongkan / contoh: XI-4" />
           </div>
         </div>
 
@@ -386,21 +414,21 @@
       <!-- 3. Ruang Bercerita -->
       <div class="panel" id="panel-story">
         <div class="eyebrow">Ruang Bercerita</div>
-        <h2>Ceritakan hal yang sedang ada di pikiranmu.</h2>
+        <h2>Ceritain apa yang lagi ada di pikiranmu, yuk!</h2>
         <p class="lead" style="margin-bottom:12px;">
-          Bisa tentang candaan yang kelewatan, rasa sungkan lintas kelompok, hal baik yang kamu lihat di sekolah, atau apa pun yang ingin kamu keluarkan.
+          Bisa cerita pengalaman kompak bareng teman, candaan yang bikin kurang nyaman, atau hal baik yang pengin kamu bagikan.
         </p>
 
         <div class="story-canvas">
-          <div class="starter-label">Pemantik cerita (opsional, klik untuk memakai)</div>
+          <div class="starter-label">Ide kalimat pembuka (klik kalau mau dipakai):</div>
           <div class="starter-chips">
-            <button type="button" class="chip" onclick="useStarter('Di kelas atau lingkungan sekolah, akhir-akhir ini aku ngerasa...')">Suasana kelas / sekolah</button>
-            <button type="button" class="chip" onclick="useStarter('Ada candaan atau obrolan yang menurutku mulai menyinggung yaitu...')">Candaan yang menyinggung</button>
-            <button type="button" class="chip" onclick="useStarter('Pengalaman seru saat saling memahami perbedaan di sekitar aku...')">Pengalaman saling merangkul</button>
+            <button type="button" class="chip" onclick="useStarter('Di kelas atau sekolah, akhir-akhir ini aku ngerasa...')">Suasana kelas / sekolah</button>
+            <button type="button" class="chip" onclick="useStarter('Ada candaan atau obrolan yang menurutku bikin kurang nyaman yaitu...')">Candaan kurang nyaman</button>
+            <button type="button" class="chip" onclick="useStarter('Hal seru pas saling memahami perbedaan di sekitar aku...')">Cerita saling merangkul</button>
           </div>
-          <textarea id="cerita" placeholder="Tulis ceritamu di sini..." oninput="updateCount()"></textarea>
+          <textarea id="cerita" placeholder="Tulis ceritamu dengan santai di sini..." oninput="updateCount()"></textarea>
           <div class="story-meta">
-            <span>Tulis sebebas dan senyaman mungkin.</span>
+            <span>Tulis pelan-pelan sesuai nyamannya kamu.</span>
             <span id="charCount">0 karakter</span>
           </div>
         </div>
@@ -413,14 +441,14 @@
 
       <!-- 4. Fitur Plus Setelah Klik Selesai -->
       <div class="panel" id="panel-after">
-        <div class="eyebrow">Terima Kasih Sudah Bercerita</div>
-        <h2>Ceritamu sudah diterima.</h2>
+        <div class="eyebrow">Makasih Banyak Udah Bercerita!</div>
+        <h2>Ceritamu sudah masuk ke ruang HARMONI.</h2>
         <p class="db-status" id="dbStatus">Menyimpan cerita ke Neon DB...</p>
 
         <div class="plus-grid">
           <div class="plus-box">
             <div class="plus-head">
-              <span class="plus-title">Catatan Refleksi</span>
+              <span class="plus-title">Catatan Hangat</span>
               <button type="button" class="mini-btn" onclick="cycleCard('reflection')">Ganti ↻</button>
             </div>
             <p class="plus-text" id="reflectionCard"></p>
@@ -428,7 +456,7 @@
 
           <div class="plus-box">
             <div class="plus-head">
-              <span class="plus-title">Langkah Kecil di Sekolah</span>
+              <span class="plus-title">Ide Aksi Seru di Sekolah</span>
               <button type="button" class="mini-btn" onclick="cycleCard('action')">Ganti ↻</button>
             </div>
             <p class="plus-text" id="actionCard"></p>
@@ -436,14 +464,19 @@
 
           <div class="plus-box">
             <div class="plus-head">
-              <span class="plus-title">Layanan Diskusi & Pendampingan</span>
+              <span class="plus-title">Layanan Diskusi & Contact Person</span>
             </div>
             <p class="plus-text" style="margin-bottom:6px;">
-              Kalau ceritamu butuh obrolan lanjutan atau pendampingan di sekolah, hubungi layanan diskusi di <strong>+62-838-4176-8099</strong>:
+              Kalau mau ngobrol lanjutan atau butuh teman diskusi, kamu bisa hubungi kontak berikut:
             </p>
-            <a class="support-link" href="https://wa.me/6283841768099?text=Halo%20layanan%20diskusi%20HARMONI,%20saya%20ingin%20berdiskusi%20terkait%20cerita%20di%20ruang%20cerita%20sekolah." target="_blank" rel="noopener">
-              Chat layanan diskusi (+62-838-4176-8099) →
-            </a>
+            <div class="contact-list">
+              <a class="support-link" href="https://wa.me/6283841768099?text=Halo%20layanan%20diskusi%20HARMONI,%20saya%20ingin%20berdiskusi%20terkait%20cerita%20di%20ruang%20cerita%20sekolah." target="_blank" rel="noopener">
+                Layanan Diskusi (+62-838-4176-8099) →
+              </a>
+              <a class="support-link" href="https://wa.me/6285646820021?text=Halo%20Contact%20Person%20HARMONI,%20saya%20ingin%20menghubungi%20terkait%20ruang%20cerita%20sekolah." target="_blank" rel="noopener">
+                Contact Person (+62 856-4682-0021) →
+              </a>
+            </div>
           </div>
         </div>
 
@@ -453,20 +486,20 @@
       </div>
     </section>
 
-    <footer>Harmoni • Ruang Cerita & Pencegahan Intoleransi</footer>
+    <footer>© M G</footer>
   </main>
 
   <script>
     const reflections = [
-      'Menjadi pendengar yang adil sering kali membuka pintu obrolan yang sebelumnya tertutup oleh asumsi.',
-      'Batas candaan yang sehat terlihat saat semua orang di lingkaran itu tetap merasa dihargai, bukan ditertawakan.',
-      'Perbedaan latar belakang di sekolah bukan penghalang untuk kompak—justru memperkaya cara pandang bersama.'
+      'Saling dengar cerita teman bikin suasana kelas jauh lebih adem dan seru.',
+      'Bercanda bareng paling asyik kalau semua orang ikut ketawa dengan senang, bukan ada yang merasa terpojok.',
+      'Beda latar belakang itu bikin obrolan makin berwarna, asal kita saling menghargai.'
     ];
 
     const actions = [
-      'Ajak teman yang jarang ngobrol satu kelompok atau satu kegiatan kecil minggu ini.',
-      'Kalau ada obrolan yang mulai menyudutkan pihak tertentu, cukup beri jeda atau alihkan ke arah yang lebih sehat.',
-      'Pastikan informasi sensitif di grup kelas tidak ikut disebar sebelum jelas konteksnya.'
+      'Coba sapa atau ajak ngobrol teman yang biasanya jarang diajak ngobrol.',
+      'Kalau ada candaan yang mulai bikin teman nggak enak hati, ingatkan dengan cara yang santai dan baik.',
+      'Cek dulu sebelum ikut menyebarkan info sensitif di grup kelas.'
     ];
 
     let refIdx = 0;
